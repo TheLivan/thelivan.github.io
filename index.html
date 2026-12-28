@@ -19,7 +19,7 @@
     let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
     if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
   </script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="i18n.js" defer></script>
   <script src="main.js" defer></script>
 </head>
@@ -62,7 +62,7 @@
         <div class="exp-list">
           <article class="exp-item">
             <div class="exp-logo" aria-hidden="true">
-              <img src="images/logo-pvs-studio.svg" width="20" height="20" alt="">
+              <img src="images/logo-pvs-studio.svg?v=2" width="24" height="24" alt="">
             </div>
             <div class="exp-head">
               <div><strong class="exp-org">PVS-Studio</strong> <span class="exp-role" data-i18n="exp1Role">· Project Lead, Senior Applied Research Engineer</span></div>
@@ -77,7 +77,7 @@
 
           <article class="exp-item">
             <div class="exp-logo" aria-hidden="true">
-              <img src="images/logo-freelance-mc.svg" width="20" height="20" alt="">
+              <img src="images/logo-freelance-mc.svg" width="24" height="24" alt="">
             </div>
             <div class="exp-head">
               <div><strong class="exp-org" data-i18n="exp2Org">Freelance</strong> <span class="exp-role" data-i18n="exp2Role">· Java / Minecraft Mod Developer</span></div>
