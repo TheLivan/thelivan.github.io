@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Cyril Yepifanov (TheLivan)</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script>
+    let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <style>
+    .not-found { padding: clamp(56px, 14vw, 120px) 0 40px; }
+    .not-found-code { margin: 0 0 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--accent); }
+    .not-found h1 { margin: 0 0 10px; }
+    .not-found-msg { margin: 0 0 22px; font-size: 14px; color: var(--ink-2); }
+    .not-found-back { font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="not-found">
+      <p class="not-found-code">404</p>
+      <h1 id="nf-title">Page not found</h1>
+      <p class="not-found-msg" id="nf-msg">The page you're looking for doesn't exist or has been moved.</p>
+      <a class="not-found-back" id="nf-back" href="/">← Back to thelivan.github.io</a>
+    </main>
+  </div>
+  <script>
+    (() => {
+      let lang = null;
+      try { lang = localStorage.getItem('lang'); } catch {}
+      const copy = {
+        ru: {
+          docTitle: '404 — Кирилл Епифанов (TheLivan)',
+          title: 'Страница не найдена',
+          msg: 'Такой страницы нет или она была перемещена.',
+          back: '← На главную',
+        },
+        hy: {
+          docTitle: '404 — Կիրիլ Եպիֆանով (TheLivan)',
+          title: 'Էջը չի գտնվել',
+          msg: 'Այս էջը գոյություն չունի կամ տեղափոխվել է։',
+          back: '← Վերադառնալ գլխավոր էջ',
+        },
+        kk: {
+          docTitle: '404 — Кирилл Епифанов (TheLivan)',
+          title: 'Бет табылмады',
+          msg: 'Бұл бет жоқ немесе басқа мекенжайға көшірілген.',
+          back: '← Басты бетке оралу',
+        },
+      };
+      const dict = copy[lang];
+      if (!dict) return;
+      document.documentElement.lang = lang;
+      document.title = dict.docTitle;
+      document.getElementById('nf-title').textContent = dict.title;
+      document.getElementById('nf-msg').textContent = dict.msg;
+      document.getElementById('nf-back').textContent = dict.back;
+    })();
+  </script>
+</body>
+</html>

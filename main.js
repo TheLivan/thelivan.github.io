@@ -93,6 +93,7 @@ function applyLang(lang, persist = true) {
   }
   syncToggle();
   syncLightboxLang();
+  syncGalleryBadges();
 }
 
 toggle.addEventListener('click', () => {
@@ -181,6 +182,18 @@ function syncLightboxLang() {
   if (lightboxFailed) lightboxStatus.textContent = lightboxErrorText();
 }
 
+function syncGalleryBadges() {
+  const dict = (isSupportedLang(currentLang) && translations[currentLang]) || translations.en || {};
+  const tpl = dict.galleryBadgeLabel || 'Screenshots ({n})';
+  document.querySelectorAll('.gallery-badge[data-gallery]').forEach((btn) => {
+    const slides = galleries[btn.dataset.gallery];
+    if (!slides?.length) return;
+    const label = tpl.replace('{n}', String(slides.length));
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+  });
+}
+
 function renderLightboxSlide(nextIndex) {
   const total = lightboxSlides.length;
   if (!total) return;
@@ -247,13 +260,13 @@ function resetLightbox() {
 }
 
 document.addEventListener('click', (e) => {
-  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-  const link = e.target.closest?.('a[data-gallery]');
-  if (!link) return;
-  const slides = galleries[link.dataset.gallery];
+  const trigger = e.target.closest?.('[data-gallery]');
+  if (!trigger) return;
+  if (trigger.tagName === 'A' && (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
+  const slides = galleries[trigger.dataset.gallery];
   if (!slides || !slides.length) return;
   e.preventDefault();
-  openLightbox(link.dataset.gallery);
+  openLightbox(trigger.dataset.gallery);
 });
 
 lightboxClose.addEventListener('click', () => lightbox.close());
