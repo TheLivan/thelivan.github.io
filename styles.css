@@ -117,6 +117,10 @@ h1 {
   line-height: 1.25;
 }
 
+:root[lang="hy"] h1 {
+  letter-spacing: 0;
+}
+
 .handle {
   font-family: var(--mono);
   font-size: 12px;
@@ -130,10 +134,52 @@ h1 {
   color: var(--ink-2);
 }
 
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin: -4px -6px 0 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.lang-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px 5px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+  background: var(--hover-bg);
+}
+
+.lang-btn[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--hover-bg);
+}
+
 .theme-toggle {
   appearance: none;
   flex-shrink: 0;
-  margin: -4px -6px 0 0;
   padding: 4px 6px;
   border: none;
   border-radius: 5px;
@@ -371,9 +417,9 @@ h2 {
 }
 
 .edu-list {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+  display: grid;
+  grid-template-columns: minmax(56px, max-content) 1fr;
+  gap: 5px 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -382,8 +428,8 @@ h2 {
 
 .edu-row {
   display: grid;
-  grid-template-columns: 56px 1fr;
-  gap: 4px 12px;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: baseline;
 }
 
@@ -409,6 +455,15 @@ footer {
 }
 
 @media (max-width: 580px) {
+  .top {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .top-controls {
+    margin: 0 0 0 -5px;
+  }
+
   .exp-head,
   .section-head {
     flex-direction: column;
@@ -423,6 +478,18 @@ footer {
 
   .article-list li {
     flex-direction: column;
+    gap: 1px;
+  }
+}
+
+@media (max-width: 340px) {
+  .edu-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .edu-row {
+    grid-template-columns: 1fr;
     gap: 1px;
   }
 }
