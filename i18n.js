@@ -53,6 +53,7 @@ window.TRANSLATIONS = {
     ossCreateHtml: 'Fixed null-safety issues (<a href="https://github.com/Creators-of-Create/Create/pull/10721">PR #10721</a>) and pasting schematic coordinates with spaces (<a href="https://github.com/Creators-of-Create/Create/pull/10696">PR #10696</a>).',
     ossDbeaverHtml: 'Fixed a potential NullPointerException (<a href="https://github.com/dbeaver/dbeaver/pull/34465">PR #34465</a>).',
     ossJmeHtml: 'Fixed an incorrect assignment bug (<a href="https://github.com/jMonkeyEngine/sdk/pull/593">PR #593</a>).',
+    ossJbulletHtml: 'Fixed a broken swap, copy-paste getter bug, and reference string comparisons (<a href="https://github.com/stephengold/jbullet/pull/1">PR #1</a>).',
     ossNpcHtml: 'Fixed potential vulnerabilities and logic bugs (<a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/254">PR #254</a>, <a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/143">PR #143</a>).',
 
     articlesTitle: 'Articles on PVS-Studio',
@@ -73,6 +74,9 @@ window.TRANSLATIONS = {
     eduMscTrack: 'Artificial Intelligence & Big Data',
     eduBsc: 'B.Sc.',
     eduBscTrack: 'Software Engineering',
+
+    contactTitle: 'Get in touch',
+    contactNoteHtml: 'Open to meetup talks, discussions on static analysis and PL design, and interesting collaborations. <a href="https://t.me/thelivan">Telegram</a> is the fastest way to reach me, or drop an <a href="mailto:cyrilyepifanov@gmail.com">email</a>.',
   },
 
   ru: {
@@ -129,6 +133,7 @@ window.TRANSLATIONS = {
     ossCreateHtml: 'Исправил ошибки null-безопасности (<a href="https://github.com/Creators-of-Create/Create/pull/10721">PR #10721</a>) и вставку координат схематик с пробелами (<a href="https://github.com/Creators-of-Create/Create/pull/10696">PR #10696</a>).',
     ossDbeaverHtml: 'Исправил потенциальный NullPointerException (<a href="https://github.com/dbeaver/dbeaver/pull/34465">PR #34465</a>).',
     ossJmeHtml: 'Исправил ошибку некорректного присваивания (<a href="https://github.com/jMonkeyEngine/sdk/pull/593">PR #593</a>).',
+    ossJbulletHtml: 'Исправил сломанный swap, копипаст-баг в геттере и сравнение строк по ссылке (<a href="https://github.com/stephengold/jbullet/pull/1">PR #1</a>).',
     ossNpcHtml: 'Исправил потенциальные уязвимости и логические ошибки (<a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/254">PR #254</a>, <a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/143">PR #143</a>).',
 
     articlesTitle: 'Статьи на PVS-Studio',
@@ -149,6 +154,9 @@ window.TRANSLATIONS = {
     eduMscTrack: 'Искусственный интеллект и большие данные',
     eduBsc: 'Бакалавриат',
     eduBscTrack: 'Программная инженерия',
+
+    contactTitle: 'Связаться',
+    contactNoteHtml: 'Открыт к выступлениям на митапах, обсуждению статического анализа и языков программирования, а также интересным коллаборациям. Быстрее всего отвечаю в <a href="https://t.me/thelivan">Telegram</a>, но можно написать и на <a href="mailto:cyrilyepifanov@gmail.com">почту</a>.',
   },
 
   hy: {
@@ -205,6 +213,7 @@ window.TRANSLATIONS = {
     ossCreateHtml: 'Ուղղել եմ null-անվտանգության խնդիրներ (<a href="https://github.com/Creators-of-Create/Create/pull/10721">PR #10721</a>) և բացատներով սխեմատիկայի կոորդինատների տեղադրումը (<a href="https://github.com/Creators-of-Create/Create/pull/10696">PR #10696</a>)։',
     ossDbeaverHtml: 'Ուղղել եմ հնարավոր NullPointerException սխալը (<a href="https://github.com/dbeaver/dbeaver/pull/34465">PR #34465</a>)։',
     ossJmeHtml: 'Ուղղել եմ սխալ վերագրման խնդիրը (<a href="https://github.com/jMonkeyEngine/sdk/pull/593">PR #593</a>)։',
+    ossJbulletHtml: 'Ուղղել եմ սխալ swap-ը, պատճենահանման սխալը getter-ում և տողերի հղումով համեմատությունները (<a href="https://github.com/stephengold/jbullet/pull/1">PR #1</a>)։',
     ossNpcHtml: 'Ուղղել եմ հնարավոր խոցելիություններ և տրամաբանական սխալներ (<a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/254">PR #254</a>, <a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/143">PR #143</a>)։',
 
     articlesTitle: 'Հոդվածներ PVS-Studio-ում',
@@ -225,6 +234,9 @@ window.TRANSLATIONS = {
     eduMscTrack: 'Արհեստական բանականություն և մեծ տվյալներ',
     eduBsc: 'Բակալավրիատ',
     eduBscTrack: 'Ծրագրային ճարտարագիտություն',
+
+    contactTitle: 'Կապ',
+    contactNoteHtml: 'Բաց եմ միթափներում ելույթների, ստատիկ վերլուծության և ծրագրավորման լեզուների քննարկումների, ինչպես նաև հետաքրքիր համագործակցությունների համար։ Ամենաարագը պատասխանում եմ <a href="https://t.me/thelivan">Telegram</a>-ում, կամ կարող եք գրել <a href="mailto:cyrilyepifanov@gmail.com">էլ․ փոստին</a>։',
   },
 
   kk: {
@@ -281,6 +293,7 @@ window.TRANSLATIONS = {
     ossCreateHtml: 'Null-қауіпсіздік қателерін (<a href="https://github.com/Creators-of-Create/Create/pull/10721">PR #10721</a>) және бос орындары бар схематика координаталарын қоюды түзеттім (<a href="https://github.com/Creators-of-Create/Create/pull/10696">PR #10696</a>).',
     ossDbeaverHtml: 'Ықтимал NullPointerException қатесін түзеттім (<a href="https://github.com/dbeaver/dbeaver/pull/34465">PR #34465</a>).',
     ossJmeHtml: 'Қате меншіктеу ақауын түзеттім (<a href="https://github.com/jMonkeyEngine/sdk/pull/593">PR #593</a>).',
+    ossJbulletHtml: 'Қате swap операциясын, getter-дегі көшірме қатесін және жолдарды сілтеме бойынша салыстыруды түзеттім (<a href="https://github.com/stephengold/jbullet/pull/1">PR #1</a>).',
     ossNpcHtml: 'Ықтимал осалдықтар мен логикалық қателерді түзеттім (<a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/254">PR #254</a>, <a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/143">PR #143</a>).',
 
     articlesTitle: 'PVS-Studio-дағы мақалалар',
@@ -301,5 +314,8 @@ window.TRANSLATIONS = {
     eduMscTrack: 'Жасанды интеллект және үлкен деректер',
     eduBsc: 'Бакалавриат',
     eduBscTrack: 'Бағдарламалық инженерия',
+
+    contactTitle: 'Байланыс',
+    contactNoteHtml: 'Митаптарда баяндама жасауға, статикалық талдау мен бағдарламалау тілдерін талқылауға және қызықты ынтымақтастықтарға ашықпын. Ең жылдам <a href="https://t.me/thelivan">Telegram</a> арқылы жауап беремін, сондай-ақ <a href="mailto:cyrilyepifanov@gmail.com">электрондық поштаға</a> да жазуға болады.',
   },
 };

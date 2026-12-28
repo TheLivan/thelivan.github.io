@@ -19,8 +19,8 @@
     let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
     if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
   </script>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="i18n.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="i18n.js?v=3" defer></script>
   <script src="main.js?v=2" defer></script>
 </head>
 <body>
@@ -166,6 +166,10 @@
             <div class="oss-desc" data-i18n-html="ossJmeHtml">Fixed an incorrect assignment bug (<a href="https://github.com/jMonkeyEngine/sdk/pull/593">PR #593</a>).</div>
           </li>
           <li class="oss-row">
+            <div class="oss-name"><a href="https://github.com/stephengold/jbullet">JBullet</a></div>
+            <div class="oss-desc" data-i18n-html="ossJbulletHtml">Fixed a broken swap, copy-paste getter bug, and reference string comparisons (<a href="https://github.com/stephengold/jbullet/pull/1">PR #1</a>).</div>
+          </li>
+          <li class="oss-row">
             <div class="oss-name"><a href="https://github.com/KAMKEEL/CustomNPC-Plus">CustomNPC-Plus</a></div>
             <div class="oss-desc" data-i18n-html="ossNpcHtml">Fixed potential vulnerabilities and logic bugs (<a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/254">PR #254</a>, <a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/143">PR #143</a>).</div>
           </li>
@@ -203,6 +207,11 @@
             <span class="edu-track" data-i18n="eduBscTrack">Software Engineering</span>
           </li>
         </ul>
+      </section>
+
+      <section aria-labelledby="contact">
+        <h2 id="contact" data-i18n="contactTitle">Get in touch</h2>
+        <p class="contact-note" data-i18n-html="contactNoteHtml">Open to meetup talks, discussions on static analysis and PL design, and interesting collaborations. <a href="https://t.me/thelivan">Telegram</a> is the fastest way to reach me, or drop an <a href="mailto:cyrilyepifanov@gmail.com">email</a>.</p>
       </section>
     </main>
 
