@@ -8,6 +8,7 @@
   --link-underline: #c8bfb4;
   --accent: #b84a1e;
   --hover-bg: rgba(26, 25, 24, 0.035);
+  --logo-bg: #ffffff;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -23,6 +24,7 @@
     --link-underline: #4a4640;
     --accent: #e07a4f;
     --hover-bg: rgba(255, 255, 255, 0.035);
+    --logo-bg: #1e1d1b;
   }
 }
 
@@ -36,6 +38,7 @@
   --link-underline: #4a4640;
   --accent: #e07a4f;
   --hover-bg: rgba(255, 255, 255, 0.035);
+  --logo-bg: #1e1d1b;
 }
 
 :root[data-theme="light"] {
@@ -267,12 +270,40 @@ h2 {
   gap: 16px;
 }
 
+.exp-item {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 6px 12px;
+  align-items: start;
+}
+
+.exp-logo {
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 1px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--logo-bg);
+}
+
+.exp-logo img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
 .exp-head {
+  grid-column: 2;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  margin-bottom: 6px;
+  min-width: 0;
 }
 
 .exp-org {
@@ -293,6 +324,7 @@ h2 {
 }
 
 .exp-points {
+  grid-column: 2;
   margin: 0;
   padding-left: 16px;
   display: flex;
@@ -462,6 +494,18 @@ footer {
 
   .top-controls {
     margin: 0 0 0 -5px;
+  }
+
+  .exp-item {
+    gap: 8px 10px;
+  }
+
+  .exp-logo {
+    grid-row: 1;
+  }
+
+  .exp-points {
+    grid-column: 1 / -1;
   }
 
   .exp-head,
