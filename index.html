@@ -19,9 +19,9 @@
     let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
     if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
   </script>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="i18n.js" defer></script>
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="i18n.js?v=2" defer></script>
+  <script src="main.js?v=2" defer></script>
 </head>
 <body>
   <div class="wrap">
@@ -120,27 +120,27 @@
       <section aria-labelledby="commercial">
         <div class="section-head">
           <h2 id="commercial" data-i18n="commercialTitle">Selected Commercial Work</h2>
-          <a class="section-link" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL" data-i18n="allScreenshots">All screenshots →</a>
+          <a class="section-link" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL" data-gallery="all" data-i18n="allScreenshots">All screenshots →</a>
         </div>
         <ul class="item-list">
           <li class="proj-row">
-            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/mk3.png">Metrocraft 2036</a><span class="lang" data-i18n="tagTechLead">Tech Lead</span></div>
+            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/mk3.png" data-gallery="metro">Metrocraft 2036</a><span class="lang" data-i18n="tagTechLead">Tech Lead</span></div>
             <div class="proj-desc" data-i18n="commMetro">Post-apocalyptic survival overhaul: grid inventory with weight and durability, 3D modular weapon workbench, radiation and armor stats, and custom HUD.</div>
           </li>
           <li class="proj-row">
-            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/inventory.png">RPG Inventory &amp; UI</a><span class="lang" data-i18n="tagModServer">Mod/Server</span></div>
+            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/inventory.png" data-gallery="rpg">RPG Inventory &amp; UI</a><span class="lang" data-i18n="tagModServer">Mod/Server</span></div>
             <div class="proj-desc" data-i18n="commRpg">Custom character appearance editor paired with an RPG attributes sheet, status effects, and multi-bag inventory.</div>
           </li>
           <li class="proj-row">
-            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/apAddon.png">AE2 + Botania Addon</a><span class="lang" data-i18n="tagServer">Server</span></div>
+            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/apAddon.png" data-gallery="ae2">AE2 + Botania Addon</a><span class="lang" data-i18n="tagServer">Server</span></div>
             <div class="proj-desc" data-i18n="commAe2">Applied Energistics 2 integration with Botania adding extended 5×5, 7×7, and 9×9 autocrafting systems.</div>
           </li>
           <li class="proj-row">
-            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/spawner.png">SpaceTechnologies</a><span class="lang" data-i18n="tagServer">Server</span></div>
+            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/spawner.png" data-gallery="space">SpaceTechnologies</a><span class="lang" data-i18n="tagServer">Server</span></div>
             <div class="proj-desc" data-i18n="commSpace">HiTech server progression addon with tiered solar panels, energy storage, auto-spawners, and 10-tier matter and neutronium generators.</div>
           </li>
           <li class="proj-row">
-            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/lk1.png">CubaCabinet &amp; NectTrade</a><span class="lang" data-i18n="tagUi">UI</span></div>
+            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/lk1.png" data-gallery="cuba">CubaCabinet &amp; NectTrade</a><span class="lang" data-i18n="tagUi">UI</span></div>
             <div class="proj-desc" data-i18n="commCuba">In-game store, privileges, kits, and cases UI alongside player-to-player trading with chat and iConomy support.</div>
           </li>
         </ul>
@@ -211,5 +211,21 @@
       <span>thelivan.github.io</span>
     </footer>
   </div>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-panel">
+      <div class="lightbox-bar">
+        <span class="lightbox-title" id="lightbox-title"></span>
+        <span class="lightbox-count" id="lightbox-count"></span>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close" data-i18n-aria="lightboxClose">×</button>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous screenshot" data-i18n-aria="lightboxPrev">‹</button>
+        <img class="lightbox-img" id="lightbox-img" alt="">
+        <p class="lightbox-status" id="lightbox-status" hidden></p>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next screenshot" data-i18n-aria="lightboxNext">›</button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

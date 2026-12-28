@@ -92,6 +92,7 @@ function applyLang(lang, persist = true) {
     syncLangParam(lang);
   }
   syncToggle();
+  syncLightboxLang();
 }
 
 toggle.addEventListener('click', () => {
@@ -111,5 +112,192 @@ langButtons.forEach((btn) => {
 darkQuery.addEventListener?.('change', () => {
   if (!root.dataset.theme) syncToggle();
 });
+
+// Commercial screenshot lightbox
+const COMMERCIAL_BASE = 'https://raw.githubusercontent.com/TheLivan/THELIVAN-COMMERCIAL/main/';
+const gallerySlides = (title, files) => files.map((file) => ({ title, src: COMMERCIAL_BASE + file }));
+
+const featuredGalleries = {
+  metro: gallerySlides('Metrocraft 2036', [
+    'screenshots/mk3.png',
+    'screenshots/mk1.jpg',
+    'screenshots/mk2.jpg',
+    'screenshots/mk4.png',
+    'screenshots/mk5.png',
+    'screenshots/mk6.jpg',
+    'screenshots/mk7.jpg',
+    'screenshots/mk8.jpg',
+    'screenshots/mk9.jpg',
+    'screenshots/mk10.jpg',
+    'screenshots/mk11.png',
+  ]),
+  rpg: gallerySlides('RPG Inventory & UI', ['screenshots/inventory.png', 'screenshots/cust.jpg']),
+  ae2: gallerySlides('AE2 + Botania Addon', ['screenshots/apAddon.png']),
+  space: gallerySlides('SpaceTechnologies', ['screenshots/spawner.png', 'screenshots/st.png']),
+  cuba: gallerySlides('CubaCabinet & NectTrade', [
+    'screenshots/lk1.png',
+    'screenshots/lk2.png',
+    'screenshots/trade.png',
+    'screenshots/tradeN.png',
+  ]),
+};
+
+const extraSlides = [
+  ...gallerySlides('NectMenu', ['screenshots/menu1.jpg', 'screenshots/menu2.png', 'screenshots/menu3.png']),
+  ...gallerySlides('AurMineWarp', ['screenshots/warp1.png', 'screenshots/warp2.png']),
+  ...gallerySlides('SpaceUniverseCase', ['screenshots/cases1.png']),
+  ...gallerySlides('AuroraShop', ['screenshots/mg.png', 'screenshots/mg1.png']),
+  ...gallerySlides('TLVending', ['screenshots/tlvending.png']),
+  ...gallerySlides('Wiki Aratorn RPG', ['nectwiki.jpg']),
+];
+
+const galleries = {
+  ...featuredGalleries,
+  all: [...Object.values(featuredGalleries).flat(), ...extraSlides],
+};
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxTitle = document.getElementById('lightbox-title');
+const lightboxCount = document.getElementById('lightbox-count');
+const lightboxStatus = document.getElementById('lightbox-status');
+const lightboxStage = document.getElementById('lightbox-stage');
+const lightboxPrev = document.getElementById('lightbox-prev');
+const lightboxNext = document.getElementById('lightbox-next');
+const lightboxClose = document.getElementById('lightbox-close');
+
+let lightboxSlides = [];
+let lightboxIndex = 0;
+let lightboxLoadToken = 0;
+let lightboxFailed = false;
+let lightboxTouchStart = null;
+
+function lightboxErrorText() {
+  const dict = (isSupportedLang(currentLang) && translations[currentLang]) || translations.en || {};
+  return dict.lightboxError || 'Failed to load screenshot';
+}
+
+function syncLightboxLang() {
+  if (lightboxFailed) lightboxStatus.textContent = lightboxErrorText();
+}
+
+function renderLightboxSlide(nextIndex) {
+  const total = lightboxSlides.length;
+  if (!total) return;
+
+  lightboxIndex = (nextIndex + total) % total;
+  const slide = lightboxSlides[lightboxIndex];
+  const multiple = total > 1;
+  const token = ++lightboxLoadToken;
+
+  lightboxTitle.textContent = slide.title;
+  lightboxCount.textContent = multiple ? `${lightboxIndex + 1} / ${total}` : '';
+  lightboxCount.hidden = !multiple;
+  lightboxPrev.hidden = !multiple;
+  lightboxNext.hidden = !multiple;
+
+  lightboxFailed = false;
+  lightboxStatus.hidden = true;
+  lightboxStatus.textContent = '';
+  lightboxImg.hidden = false;
+  lightboxImg.alt = slide.title;
+  lightboxImg.classList.add('is-loading');
+
+  lightboxImg.onload = () => {
+    if (token !== lightboxLoadToken) return;
+    lightboxImg.classList.remove('is-loading');
+  };
+  lightboxImg.onerror = () => {
+    if (token !== lightboxLoadToken) return;
+    lightboxImg.classList.remove('is-loading');
+    lightboxImg.hidden = true;
+    lightboxFailed = true;
+    lightboxStatus.textContent = lightboxErrorText();
+    lightboxStatus.hidden = false;
+  };
+  lightboxImg.src = slide.src;
+
+  if (multiple) {
+    new Image().src = lightboxSlides[(lightboxIndex + 1) % total].src;
+  }
+}
+
+function openLightbox(name) {
+  const slides = galleries[name];
+  if (!slides || !slides.length) return;
+  lightboxSlides = slides;
+  if (!lightbox.open) lightbox.showModal();
+  renderLightboxSlide(0);
+}
+
+function resetLightbox() {
+  lightboxLoadToken++;
+  lightboxImg.onload = null;
+  lightboxImg.onerror = null;
+  lightboxImg.classList.remove('is-loading');
+  lightboxImg.removeAttribute('src');
+  lightboxImg.hidden = false;
+  lightboxImg.alt = '';
+  lightboxFailed = false;
+  lightboxStatus.hidden = true;
+  lightboxStatus.textContent = '';
+  lightboxSlides = [];
+  lightboxIndex = 0;
+  lightboxTouchStart = null;
+}
+
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  const link = e.target.closest?.('a[data-gallery]');
+  if (!link) return;
+  const slides = galleries[link.dataset.gallery];
+  if (!slides || !slides.length) return;
+  e.preventDefault();
+  openLightbox(link.dataset.gallery);
+});
+
+lightboxClose.addEventListener('click', () => lightbox.close());
+lightboxPrev.addEventListener('click', () => renderLightboxSlide(lightboxIndex - 1));
+lightboxNext.addEventListener('click', () => renderLightboxSlide(lightboxIndex + 1));
+lightbox.addEventListener('close', resetLightbox);
+
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) lightbox.close();
+});
+
+lightbox.addEventListener('keydown', (e) => {
+  if (!lightbox.open || lightboxSlides.length <= 1) return;
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    renderLightboxSlide(lightboxIndex - 1);
+  } else if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    renderLightboxSlide(lightboxIndex + 1);
+  }
+});
+
+lightboxStage.addEventListener('touchstart', (e) => {
+  if (e.touches.length !== 1 || lightboxSlides.length <= 1) {
+    lightboxTouchStart = null;
+    return;
+  }
+  const touch = e.touches[0];
+  lightboxTouchStart = { x: touch.clientX, y: touch.clientY };
+}, { passive: true });
+
+lightboxStage.addEventListener('touchend', (e) => {
+  if (!lightboxTouchStart) return;
+  const touch = e.changedTouches[0];
+  const dx = touch.clientX - lightboxTouchStart.x;
+  const dy = touch.clientY - lightboxTouchStart.y;
+  lightboxTouchStart = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+    renderLightboxSlide(dx < 0 ? lightboxIndex + 1 : lightboxIndex - 1);
+  }
+}, { passive: true });
+
+lightboxStage.addEventListener('touchcancel', () => {
+  lightboxTouchStart = null;
+}, { passive: true });
 
 applyLang(currentLang, false);
