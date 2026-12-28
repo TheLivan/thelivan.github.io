@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cyril Yepifanov (TheLivan)</title>
-  <meta name="description" content="Senior Applied Research Engineer at PVS-Studio. Static code analysis for Java, JavaScript, and TypeScript, programming languages, and game development.">
+  <meta name="description" content="Senior Applied Research Engineer &amp; Project Lead at PVS-Studio. Static code analysis for Java, JavaScript, and TypeScript, programming languages, and 50+ commercial Minecraft mods.">
   <link rel="canonical" href="https://thelivan.github.io/">
   <meta property="og:title" content="Cyril Yepifanov (TheLivan)">
-  <meta property="og:description" content="Senior Applied Research Engineer at PVS-Studio. Static code analysis for Java, JavaScript, and TypeScript, programming languages, and game development.">
+  <meta property="og:description" content="Senior Applied Research Engineer &amp; Project Lead at PVS-Studio. Static code analysis for Java, JavaScript, and TypeScript, programming languages, and 50+ commercial Minecraft mods.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://thelivan.github.io/">
   <meta property="og:image" content="https://thelivan.github.io/images/avatar.jpg">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -26,7 +27,7 @@
     <header>
       <div class="top">
         <div class="identity">
-          <img class="photo" src="images/avatar.jpg" width="72" height="72" alt="Cyril Yepifanov">
+          <img class="photo" src="images/avatar.jpg" width="76" height="76" alt="Cyril Yepifanov">
           <div class="name-block">
             <h1>Cyril Yepifanov <span class="handle">TheLivan</span></h1>
             <p class="role">Senior Applied Research Engineer at <a href="https://pvs-studio.com/">PVS-Studio</a> · Almaty</p>
@@ -35,50 +36,134 @@
         <button type="button" class="theme-toggle" id="toggle-theme" aria-label="Switch to dark theme">Dark</button>
       </div>
 
-      <p class="bio">I work on static code analysis for Java, JavaScript, and TypeScript, and have four years of commercial Minecraft modding experience. Outside work, I'm mostly into programming languages and game development.</p>
+      <p class="bio">I build static code analyzers for Java, JavaScript, and TypeScript, working on AST and data-flow analysis, diagnostics, and developer tooling. Before PVS-Studio, I spent four years delivering 50+ commercial Minecraft mods. Outside work, I'm mostly into programming languages and game development.</p>
 
       <nav class="contacts" aria-label="Contact links">
         <a href="https://github.com/TheLivan">GitHub</a>
+        <a href="https://habr.com/ru/users/TheLivan/articles">Habr</a>
         <a href="https://t.me/thelivan">Telegram</a>
         <a href="https://x.com/thelivan_dev">X</a>
         <a href="mailto:cyrilyepifanov@gmail.com">Email</a>
-        <span class="discord">
-          <button type="button" class="copy-link" id="copy-discord" title="Copy Discord username">Discord: thelivan</button>
-          <span class="copied-note" id="copied-note" aria-live="polite" hidden>copied</span>
-        </span>
       </nav>
     </header>
 
     <main>
+      <section aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <div class="exp-list">
+          <article class="exp-item">
+            <div class="exp-head">
+              <div><strong class="exp-org">PVS-Studio</strong> <span class="exp-role">· Project Lead, Senior Applied Research Engineer</span></div>
+              <span class="exp-period">2023 – present</span>
+            </div>
+            <ul class="exp-points">
+              <li>Lead development of the JavaScript/TypeScript static analyzer (diagnostics V7010, V7012, V7014, V7025, V7027), Android Gradle Plugin support for PVS-Studio for Gradle, and a GOST R 71207–2024 qualification test suite.</li>
+              <li>Built 10 Java SAST diagnostics (including 4 OWASP vulnerability rules) and contributed to the PVS-Studio IntelliJ IDEA plugin and Jenkins CI tooling.</li>
+              <li>Lead the internship program, mentor engineers, handle enterprise client issues, and represent PVS-Studio at meetups and conferences (Joker, JPoint, DUMP).</li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-head">
+              <div><strong class="exp-org">Freelance</strong> <span class="exp-role">· Java / Minecraft Mod Developer</span></div>
+              <span class="exp-period">2019 – 2023</span>
+            </div>
+            <ul class="exp-points">
+              <li>Delivered 50+ commercial Forge mods (1.7.10–1.16.5): gameplay systems, custom OpenGL/LWJGL UIs, modpack integrations, and technical leadership.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="focus-line"><span class="focus-label">Focus:</span> AST &amp; data-flow analysis (CFG, call graph, DU-chains, taint) · Java, JS/TS · Gradle, IntelliJ Platform SDK · JNI/SWIG, OpenGL/LWJGL</p>
+      </section>
+
       <section aria-labelledby="projects">
         <h2 id="projects">Projects</h2>
         <ul class="item-list">
           <li class="proj-row">
             <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/tlang">tlang</a><span class="lang">Java</span></div>
-            <div class="proj-desc">Custom language interpreter and compiler written in Java.</div>
+            <div class="proj-desc">Experimental JVM language for code written by AI agents and reviewed by humans; compiles files and multi-module projects to Java 21 with explicit <code>io fn</code> effects.</div>
           </li>
           <li class="proj-row">
             <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/triage-sast-warnings">triage-sast-warnings</a><span class="lang">TS</span></div>
-            <div class="proj-desc">Desktop triage for SAST JSON reports. Review verdicts offline or with OpenCode via ACP.</div>
+            <div class="proj-desc">Desktop app for triaging SAST JSON reports offline or via ACP coding agents (Codex, Cursor, OpenCode, Kimi).</div>
           </li>
           <li class="proj-row">
             <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/Birds">Birds</a><span class="lang">Java</span></div>
-            <div class="proj-desc">Upgrade of the Jubitus birds mod to Minecraft 1.7.10.</div>
+            <div class="proj-desc">Port and upgrade of the Jubitus birds mod to Minecraft 1.7.10.</div>
+          </li>
+          <li class="proj-row">
+            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/spoon_trojan_source_finder">trojan-source-finder</a><span class="lang">Java</span></div>
+            <div class="proj-desc">Trojan Source bidirectional Unicode detector built with Spoon AST analysis.</div>
           </li>
           <li class="proj-row">
             <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/gravitlauncher-pterodactyl-egg">gravitlauncher-egg</a><span class="lang">Shell</span></div>
             <div class="proj-desc">Pterodactyl egg and Liberica JDK 25 image for GravitLauncher LaunchServer.</div>
           </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="commercial">
+        <div class="section-head">
+          <h2 id="commercial">Selected Commercial Work</h2>
+          <a class="section-link" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL">All screenshots →</a>
+        </div>
+        <ul class="item-list">
           <li class="proj-row">
-            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/spoon_trojan_source_finder">trojan-source-finder</a><span class="lang">Java</span></div>
-            <div class="proj-desc">Trojan Source detector written with Spoon.</div>
+            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/mk3.png">Metrocraft 2036</a><span class="lang">Tech Lead</span></div>
+            <div class="proj-desc">Post-apocalyptic survival overhaul: grid inventory with weight and durability, 3D modular weapon workbench, radiation and armor stats, and custom HUD.</div>
+          </li>
+          <li class="proj-row">
+            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/inventory.png">RPG Inventory &amp; UI</a><span class="lang">Mod/Server</span></div>
+            <div class="proj-desc">Custom character appearance editor paired with an RPG attributes sheet, status effects, and multi-bag inventory.</div>
+          </li>
+          <li class="proj-row">
+            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/apAddon.png">AE2 + Botania Addon</a><span class="lang">Server</span></div>
+            <div class="proj-desc">Applied Energistics 2 integration with Botania adding extended 5×5, 7×7, and 9×9 autocrafting systems.</div>
+          </li>
+          <li class="proj-row">
+            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/spawner.png">SpaceTechnologies</a><span class="lang">Server</span></div>
+            <div class="proj-desc">HiTech server progression addon with tiered solar panels, energy storage, auto-spawners, and 10-tier matter and neutronium generators.</div>
+          </li>
+          <li class="proj-row">
+            <div class="proj-left"><a class="proj-name" href="https://github.com/TheLivan/THELIVAN-COMMERCIAL/blob/main/screenshots/lk1.png">CubaCabinet &amp; NectTrade</a><span class="lang">UI</span></div>
+            <div class="proj-desc">In-game store, privileges, kits, and cases UI alongside player-to-player trading with chat and iConomy support.</div>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="open-source">
+        <h2 id="open-source">Open Source</h2>
+        <ul class="oss-list">
+          <li class="oss-row">
+            <div class="oss-name"><a href="https://github.com/OWASP-Benchmark/BenchmarkUtils">OWASP BenchmarkUtils</a></div>
+            <div class="oss-desc">Added PVS-Studio SARIF report support (<a href="https://github.com/OWASP-Benchmark/BenchmarkUtils/pull/356">PR #356</a>) and fixed <code>JSONException</code> on empty SARIF invocations (<a href="https://github.com/OWASP-Benchmark/BenchmarkUtils/pull/353">PR #353</a>).</div>
+          </li>
+          <li class="oss-row">
+            <div class="oss-name"><a href="https://github.com/Creators-of-Create/Create">Create</a></div>
+            <div class="oss-desc">Fixed null-safety issues (<a href="https://github.com/Creators-of-Create/Create/pull/10721">PR #10721</a>) and pasting schematic coordinates with spaces (<a href="https://github.com/Creators-of-Create/Create/pull/10696">PR #10696</a>).</div>
+          </li>
+          <li class="oss-row">
+            <div class="oss-name"><a href="https://github.com/dbeaver/dbeaver">DBeaver</a></div>
+            <div class="oss-desc">Fixed a potential NullPointerException (<a href="https://github.com/dbeaver/dbeaver/pull/34465">PR #34465</a>).</div>
+          </li>
+          <li class="oss-row">
+            <div class="oss-name"><a href="https://github.com/jMonkeyEngine/sdk">jMonkeyEngine SDK</a></div>
+            <div class="oss-desc">Fixed an incorrect assignment bug (<a href="https://github.com/jMonkeyEngine/sdk/pull/593">PR #593</a>).</div>
+          </li>
+          <li class="oss-row">
+            <div class="oss-name"><a href="https://github.com/KAMKEEL/CustomNPC-Plus">CustomNPC-Plus</a></div>
+            <div class="oss-desc">Fixed potential vulnerabilities and logic bugs (<a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/254">PR #254</a>, <a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/143">PR #143</a>).</div>
           </li>
         </ul>
       </section>
 
       <section aria-labelledby="articles">
-        <h2 id="articles">Articles on PVS-Studio</h2>
+        <div class="section-head">
+          <h2 id="articles">Articles on PVS-Studio</h2>
+          <a class="section-link" href="https://habr.com/ru/users/TheLivan/articles">Habr (32k+ reads) →</a>
+        </div>
         <ul class="article-list">
+          <li><a href="https://pvs-studio.com/en/blog/posts/java/1439/">Top 10 noteworthy Java errors in 2026</a><span class="article-tag">Java</span></li>
           <li><a href="https://pvs-studio.com/en/blog/posts/js/1433/">Top 5 bugs in JS/TS projects in 2026</a><span class="article-tag">JS/TS</span></li>
           <li><a href="https://pvs-studio.com/en/blog/posts/java/1417/">I found some bugs in Create mod and checked them in Minecraft</a><span class="article-tag">Java</span></li>
           <li><a href="https://pvs-studio.com/en/blog/posts/java/1334/">How to avoid losing your Minecraft server due to dangerous mods</a><span class="article-tag">Java</span></li>
@@ -90,24 +175,17 @@
         </ul>
       </section>
 
-      <section aria-labelledby="open-source">
-        <h2 id="open-source">Open Source</h2>
-        <ul class="oss-list">
-          <li class="oss-row">
-            <div class="oss-name"><a href="https://github.com/dbeaver/dbeaver">DBeaver</a></div>
-            <div class="oss-desc">Universal database management tool.</div>
+      <section aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <p class="edu-org"><strong>Tula State Lev Tolstoy Pedagogical University</strong> <span class="exp-role">· Fundamental Computer Science &amp; IT</span></p>
+        <ul class="edu-list">
+          <li class="edu-row">
+            <span class="edu-degree">M.Sc.</span>
+            <span class="edu-track">Artificial Intelligence &amp; Big Data</span>
           </li>
-          <li class="oss-row">
-            <div class="oss-name"><a href="https://github.com/jMonkeyEngine/sdk">jMonkeyEngine SDK</a></div>
-            <div class="oss-desc">Development environment for Java games.</div>
-          </li>
-          <li class="oss-row">
-            <div class="oss-name"><a href="https://github.com/Creators-of-Create/Create">Create</a></div>
-            <div class="oss-desc">Fixed pasting schematic coordinates with spaces (<a href="https://github.com/Creators-of-Create/Create/pull/10696">PR #10696</a>).</div>
-          </li>
-          <li class="oss-row">
-            <div class="oss-name"><a href="https://github.com/KAMKEEL/CustomNPC-Plus">CustomNPC-Plus</a></div>
-            <div class="oss-desc">Minecraft NPC and scripting framework.</div>
+          <li class="edu-row">
+            <span class="edu-degree">B.Sc.</span>
+            <span class="edu-track">Software Engineering</span>
           </li>
         </ul>
       </section>
