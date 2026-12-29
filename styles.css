@@ -8,6 +8,7 @@
   --link-underline: #c8bfb4;
   --accent: #b84a1e;
   --hover-bg: rgba(26, 25, 24, 0.035);
+  --code-bg: rgba(26, 25, 24, 0.03);
   --logo-bg: #ffffff;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -24,6 +25,7 @@
     --link-underline: #4a4640;
     --accent: #e07a4f;
     --hover-bg: rgba(255, 255, 255, 0.035);
+    --code-bg: rgba(255, 255, 255, 0.03);
     --logo-bg: #1e1d1b;
   }
 }
@@ -38,6 +40,7 @@
   --link-underline: #4a4640;
   --accent: #e07a4f;
   --hover-bg: rgba(255, 255, 255, 0.035);
+  --code-bg: rgba(255, 255, 255, 0.03);
   --logo-bg: #1e1d1b;
 }
 
@@ -424,7 +427,8 @@ h2 {
 }
 
 .gallery-badge:hover,
-.proj-left:has(.proj-name:hover) .gallery-badge {
+.code-toggle[aria-expanded="true"],
+.proj-left:has(.proj-name[data-gallery]:hover) .gallery-badge {
   color: var(--accent);
   border-color: var(--accent);
   background: var(--hover-bg);
@@ -432,6 +436,66 @@ h2 {
 
 .proj-desc {
   font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.code-preview {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--code-bg);
+  overflow: hidden;
+}
+
+.code-preview[hidden] {
+  display: none;
+}
+
+.code-preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 11.5px;
+}
+
+.code-preview-file {
+  font-family: var(--mono);
+  color: var(--ink-3);
+}
+
+.code-preview-link {
+  flex-shrink: 0;
+  color: var(--ink-2);
+}
+
+.code-preview pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.code-preview code {
+  font-size: inherit;
+}
+
+.tok-kw {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.tok-ty {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.tok-str {
   color: var(--ink-2);
 }
 
@@ -506,6 +570,130 @@ h2 {
   margin: 0;
   font-size: 13.5px;
   color: var(--ink-2);
+}
+
+/* Notes */
+.note-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.note-back {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.note-header {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.note-header h1 {
+  display: block;
+  margin: 0 0 8px;
+  font-size: clamp(21px, 4vw, 25px);
+  line-height: 1.25;
+}
+
+.note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.note-body {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--ink);
+}
+
+.note-body > :first-child {
+  margin-top: 0;
+}
+
+.note-body > :last-child {
+  margin-bottom: 0;
+}
+
+.note-body p,
+.note-body ul,
+.note-body ol,
+.note-body pre,
+.note-body blockquote {
+  margin: 0 0 14px;
+}
+
+.note-body h2 {
+  margin: 26px 0 10px;
+  font-family: var(--sans);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.note-body h3 {
+  margin: 20px 0 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.note-body ul,
+.note-body ol {
+  padding-left: 20px;
+}
+
+.note-body li + li {
+  margin-top: 4px;
+}
+
+.note-body pre {
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--code-bg);
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.note-body pre code {
+  font-size: inherit;
+}
+
+.note-body blockquote {
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--rule);
+  color: var(--ink-2);
+}
+
+.note-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.note-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.note-body hr {
+  margin: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
 }
 
 footer {

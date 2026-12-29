@@ -1,0 +1,105 @@
+<!--
+  Note template (leading underscore keeps GitHub Pages/Jekyll from publishing it).
+  To publish a note:
+  1. Copy this file to notes/<slug>.html
+  2. Remove <meta name="robots" content="noindex"> and update title, description, canonical, date, and body
+  3. Add https://thelivan.github.io/notes/<slug>.html to sitemap.xml
+  4. Add a Notes section to index.html (and translations to i18n.js if needed)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Note title — Cyril Yepifanov (TheLivan)</title>
+  <meta name="description" content="Short summary of the note.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://thelivan.github.io/notes/slug.html">
+  <meta property="og:title" content="Note title">
+  <meta property="og:description" content="Short summary of the note.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://thelivan.github.io/notes/slug.html">
+  <meta property="og:image" content="https://thelivan.github.io/images/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script>
+    let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=6">
+  <script data-goatcounter="https://thelivan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="note-nav" aria-label="Navigation">
+      <a class="note-back" href="/">← thelivan.github.io</a>
+      <button type="button" class="theme-toggle" id="toggle-theme" aria-label="Switch to dark theme">Dark</button>
+    </nav>
+
+    <main>
+      <article class="note">
+        <header class="note-header">
+          <h1>Note title</h1>
+          <p class="note-meta">
+            <time datetime="2026-12-29">2026-12-29</time>
+            <span>·</span>
+            <span>PL / Static Analysis</span>
+          </p>
+        </header>
+
+        <div class="note-body">
+          <p>Opening paragraph explaining the context and why this note exists.</p>
+
+          <h2>Section heading</h2>
+          <p>Body text with inline <code>code()</code> and a <a href="https://github.com/TheLivan">link</a>.</p>
+
+          <pre><code>io fn main() {
+  io.println("hello")
+}</code></pre>
+
+          <blockquote>
+            <p>Short callout or quote.</p>
+          </blockquote>
+
+          <ul>
+            <li>First takeaway.</li>
+            <li>Second takeaway.</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <span>Cyril Yepifanov</span>
+      <a href="/">thelivan.github.io</a>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('toggle-theme');
+      const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const currentTheme = () => root.dataset.theme || (darkQuery.matches ? 'dark' : 'light');
+      const sync = () => {
+        const dark = currentTheme() === 'dark';
+        toggle.textContent = dark ? 'Light' : 'Dark';
+        toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      };
+      toggle.addEventListener('click', () => {
+        const next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+        sync();
+      });
+      darkQuery.addEventListener?.('change', () => {
+        if (!root.dataset.theme) sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

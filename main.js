@@ -70,6 +70,11 @@ function applyLang(lang, persist = true) {
     if (typeof val === 'string') el.setAttribute('aria-label', val);
   });
 
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    const val = dict[el.dataset.i18nTitle];
+    if (typeof val === 'string') el.setAttribute('title', val);
+  });
+
   document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
     const val = dict[el.dataset.i18nAlt];
     if (typeof val === 'string') el.setAttribute('alt', val);
@@ -152,7 +157,15 @@ const extraSlides = [
   ...gallerySlides('Wiki Aratorn RPG', ['nectwiki.jpg']),
 ];
 
+const projectGalleries = {
+  triage: [{
+    title: 'triage-sast-warnings',
+    src: 'https://raw.githubusercontent.com/TheLivan/triage-sast-warnings/main/screenshot.png',
+  }],
+};
+
 const galleries = {
+  ...projectGalleries,
   ...featuredGalleries,
   all: [...Object.values(featuredGalleries).flat(), ...extraSlides],
 };
@@ -260,6 +273,15 @@ function resetLightbox() {
 }
 
 document.addEventListener('click', (e) => {
+  const codeToggle = e.target.closest?.('[data-code-toggle]');
+  if (codeToggle) {
+    const panel = document.getElementById(codeToggle.dataset.codeToggle);
+    if (!panel) return;
+    panel.hidden = !panel.hidden;
+    codeToggle.setAttribute('aria-expanded', String(!panel.hidden));
+    return;
+  }
+
   const trigger = e.target.closest?.('[data-gallery]');
   if (!trigger) return;
   if (trigger.tagName === 'A' && (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
