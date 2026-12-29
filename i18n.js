@@ -36,7 +36,6 @@ window.TRANSLATIONS = {
     projTlangHtml: 'Experimental JVM language for code written by AI agents and reviewed by humans; compiles files and multi-module projects to Java 21 with explicit <code>io fn</code> effects.',
     projTriage: 'Desktop app for triaging SAST JSON reports offline or via ACP coding agents (Codex, Cursor, OpenCode, Kimi).',
     projBirds: 'Port and upgrade of the Jubitus birds mod to Minecraft 1.7.10.',
-    projTrojan: 'Trojan Source bidirectional Unicode detector built with Spoon AST analysis.',
     projGravit: 'Pterodactyl egg and Liberica JDK 25 image for GravitLauncher LaunchServer.',
 
     commercialTitle: 'Selected Commercial Work',
@@ -123,7 +122,6 @@ window.TRANSLATIONS = {
     projTlangHtml: 'Экспериментальный язык для JVM для кода, который пишут ИИ-агенты и проверяют люди; компилирует файлы и многомодульные проекты в Java 21 с явными эффектами <code>io fn</code>.',
     projTriage: 'Десктопное приложение для разбора JSON-отчётов SAST офлайн или с помощью ACP-агентов (Codex, Cursor, OpenCode, Kimi).',
     projBirds: 'Порт и доработка мода Jubitus birds под Minecraft 1.7.10.',
-    projTrojan: 'Детектор атак Trojan Source (двунаправленный Unicode) на базе AST-анализа Spoon.',
     projGravit: 'Egg для Pterodactyl и образ с Liberica JDK 25 для GravitLauncher LaunchServer.',
 
     commercialTitle: 'Избранные коммерческие работы',
@@ -210,7 +208,6 @@ window.TRANSLATIONS = {
     projTlangHtml: 'Փորձարարական JVM լեզու՝ ԱԲ գործակալների գրած և մարդկանց կողմից ստուգվող կոդի համար․ կոմպիլացնում է ֆայլեր և բազմամոդուլ նախագծեր Java 21-ի՝ բացահայտ <code>io fn</code> էֆեկտներով։',
     projTriage: 'Դեսքթոփ հավելված՝ SAST JSON հաշվետվությունները օֆլայն կամ ACP կոդավորող գործակալների միջոցով (Codex, Cursor, OpenCode, Kimi) տեսակավորելու համար։',
     projBirds: 'Jubitus birds մոդի տեղափոխում և բարելավում Minecraft 1.7.10-ի համար։',
-    projTrojan: 'Unicode-ի երկուղղվածության նիշերն օգտագործող Trojan Source հարձակումների հայտնաբերիչ՝ կառուցված Spoon AST վերլուծության հիման վրա։',
     projGravit: 'Pterodactyl egg և Liberica JDK 25 պատկեր՝ GravitLauncher LaunchServer-ի համար։',
 
     commercialTitle: 'Ընտրված կոմերցիոն աշխատանքներ',
@@ -297,7 +294,6 @@ window.TRANSLATIONS = {
     projTlangHtml: 'ЖИ-агенттер жазып, адамдар тексеретін кодқа арналған эксперименттік JVM тілі; файлдар мен көпмодульді жобаларды айқын <code>io fn</code> эффектілерімен Java 21-ге компиляциялайды.',
     projTriage: 'SAST JSON есептерін офлайн режимінде немесе ACP кодтау агенттері (Codex, Cursor, OpenCode, Kimi) арқылы сұрыптауға арналған десктоп қосымша.',
     projBirds: 'Jubitus birds модын Minecraft 1.7.10 нұсқасына порттау және жетілдіру.',
-    projTrojan: 'Spoon AST талдауы негізінде жасалған, Unicode мәтінінің бағытын басқару таңбаларын пайдаланатын Trojan Source шабуылдарын анықтайтын құрал.',
     projGravit: 'GravitLauncher LaunchServer үшін Pterodactyl egg және Liberica JDK 25 образы.',
 
     commercialTitle: 'Таңдаулы коммерциялық жұмыстар',
