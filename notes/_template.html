@@ -3,8 +3,7 @@
   To publish a note:
   1. Copy this file to notes/<slug>.html
   2. Remove <meta name="robots" content="noindex"> and update title, description, canonical, date, and body
-  3. Add https://thelivan.github.io/notes/<slug>.html to sitemap.xml
-  4. Add a Notes section to index.html (and translations to i18n.js if needed)
+  3. Add the post to notes/index.html, index.html (plus i18n.js), and sitemap.xml
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -29,13 +28,13 @@
     let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
     if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
   </script>
-  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="stylesheet" href="/styles.css?v=7">
   <script data-goatcounter="https://thelivan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
   <div class="wrap">
     <nav class="note-nav" aria-label="Navigation">
-      <a class="note-back" href="/">← thelivan.github.io</a>
+      <a class="note-back" href="/notes/">← Notes</a>
       <button type="button" class="theme-toggle" id="toggle-theme" aria-label="Switch to dark theme">Dark</button>
     </nav>
 

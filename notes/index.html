@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes — Cyril Yepifanov (TheLivan)</title>
+  <meta name="description" content="Short notes on static code analysis, programming languages, and developer tooling by Cyril Yepifanov (TheLivan).">
+  <link rel="canonical" href="https://thelivan.github.io/notes/">
+  <meta property="og:title" content="Notes — Cyril Yepifanov (TheLivan)">
+  <meta property="og:description" content="Short notes on static code analysis, programming languages, and developer tooling.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thelivan.github.io/notes/">
+  <meta property="og:image" content="https://thelivan.github.io/images/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script>
+    let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <script data-goatcounter="https://thelivan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="note-nav" aria-label="Navigation">
+      <a class="note-back" href="/">← thelivan.github.io</a>
+      <button type="button" class="theme-toggle" id="toggle-theme" aria-label="Switch to dark theme">Dark</button>
+    </nav>
+
+    <main>
+      <header class="note-header">
+        <h1>Notes</h1>
+        <p class="note-lead">Short notes on programming languages, static analysis, and developer tooling.</p>
+      </header>
+
+      <ul class="note-list">
+        <li>
+          <div class="note-list-head">
+            <a href="tlang.html">tlang: a JVM language for agent-written code</a>
+            <time class="note-list-date" datetime="2026-12-29">2026-12-29</time>
+          </div>
+          <p class="note-list-desc">An experimental language that compiles to Java 21 with explicit <code>io fn</code> effects, exhaustive matching, runtime contracts, and built-in tests.</p>
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      <span>Cyril Yepifanov</span>
+      <a href="/">thelivan.github.io</a>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('toggle-theme');
+      const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const currentTheme = () => root.dataset.theme || (darkQuery.matches ? 'dark' : 'light');
+      const sync = () => {
+        const dark = currentTheme() === 'dark';
+        toggle.textContent = dark ? 'Light' : 'Dark';
+        toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      };
+      toggle.addEventListener('click', () => {
+        const next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+        sync();
+      });
+      darkQuery.addEventListener?.('change', () => {
+        if (!root.dataset.theme) sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

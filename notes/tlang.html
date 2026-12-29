@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tlang: a JVM language for agent-written code — Cyril Yepifanov (TheLivan)</title>
+  <meta name="description" content="A short look at tlang, an experimental JVM language compiling to Java 21 with explicit io fn effects, exhaustive matching, contracts, and inline tests.">
+  <link rel="canonical" href="https://thelivan.github.io/notes/tlang.html">
+  <meta property="og:title" content="tlang: a JVM language for agent-written code">
+  <meta property="og:description" content="A short look at tlang, an experimental JVM language compiling to Java 21 with explicit io fn effects, exhaustive matching, contracts, and inline tests.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://thelivan.github.io/notes/tlang.html">
+  <meta property="og:image" content="https://thelivan.github.io/images/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script>
+    let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <script data-goatcounter="https://thelivan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="note-nav" aria-label="Navigation">
+      <a class="note-back" href="/notes/">← Notes</a>
+      <button type="button" class="theme-toggle" id="toggle-theme" aria-label="Switch to dark theme">Dark</button>
+    </nav>
+
+    <main>
+      <article class="note">
+        <header class="note-header">
+          <h1>tlang: a JVM language for agent-written code</h1>
+          <p class="note-meta">
+            <time datetime="2026-12-29">2026-12-29</time>
+            <span>·</span>
+            <span>PL / JVM</span>
+          </p>
+        </header>
+
+        <div class="note-body">
+          <p>When coding agents write most of the first draft, reading and reviewing the diff becomes the main job. In mainstream languages, a small helper function can quietly touch the filesystem, throw an unchecked exception, or mutate state several calls deep, so checking a short change often turns into tracing half the project.</p>
+
+          <p>I have been building <a href="https://github.com/TheLivan/tlang">tlang</a>, an experimental language that compiles to Java 21, to see how much easier review gets when those boundaries are explicit in the syntax.</p>
+
+          <h2>A small example</h2>
+
+          <p>Here is a pricing module with a record, an enum, explicit error propagation, runtime contracts, and two built-in tests:</p>
+
+          <pre><code><span class="tok-kw">module</span> billing.pricing
+
+<span class="tok-kw">import</span> std.io
+
+<span class="tok-kw">pub record</span> <span class="tok-ty">Order</span> { subtotal: <span class="tok-ty">Int</span>, discount: <span class="tok-ty">Discount</span> }
+
+<span class="tok-kw">pub enum</span> <span class="tok-ty">Discount</span> {
+  <span class="tok-ty">FullPrice</span>
+  <span class="tok-ty">Fixed</span>(amount: <span class="tok-ty">Int</span>)
+}
+
+<span class="tok-kw">fn</span> reduction(discount: <span class="tok-ty">Discount</span>) -&gt; <span class="tok-ty">Result</span>[<span class="tok-ty">Int</span>, <span class="tok-ty">Str</span>] {
+  <span class="tok-kw">match</span> discount {
+    <span class="tok-ty">Discount.FullPrice</span> -&gt; <span class="tok-ty">Ok</span>(0)
+    <span class="tok-ty">Discount.Fixed</span>(value) -&gt;
+      <span class="tok-kw">if</span> value &gt;= 0 { <span class="tok-ty">Ok</span>(value) } <span class="tok-kw">else</span> { <span class="tok-ty">Err</span>(<span class="tok-str">"negative discount"</span>) }
+  }
+}
+
+<span class="tok-kw">pub fn</span> total(order: <span class="tok-ty">Order</span>) -&gt; <span class="tok-ty">Result</span>[<span class="tok-ty">Int</span>, <span class="tok-ty">Str</span>]
+  <span class="tok-kw">requires</span> order.subtotal &gt;= 0
+  <span class="tok-kw">ensures match</span> result {
+    <span class="tok-ty">Ok</span>(value) -&gt; value &gt;= 0 &amp;&amp; value &lt;= order.subtotal
+    <span class="tok-ty">Err</span>(_) -&gt; <span class="tok-kw">true</span>
+  }
+{
+  <span class="tok-kw">let</span> off = reduction(order.discount)?
+  <span class="tok-kw">if</span> off &gt; order.subtotal { <span class="tok-ty">Err</span>(<span class="tok-str">"discount exceeds subtotal"</span>) }
+  <span class="tok-kw">else</span> { <span class="tok-ty">Ok</span>(order.subtotal - off) }
+}
+
+<span class="tok-kw">pub io fn</span> main() {
+  <span class="tok-kw">let</span> order = <span class="tok-ty">Order</span> { subtotal: 500, discount: <span class="tok-ty">Discount.Fixed</span>(100) }
+  <span class="tok-kw">match</span> total(order) {
+    <span class="tok-ty">Ok</span>(sum) -&gt; io.println(<span class="tok-str">"Total: ${sum}"</span>)
+    <span class="tok-ty">Err</span>(msg) -&gt; io.println(<span class="tok-str">"Error: ${msg}"</span>)
+  }
+}
+
+<span class="tok-kw">test</span> <span class="tok-str">"applies fixed discount"</span> {
+  <span class="tok-kw">let</span> order = <span class="tok-ty">Order</span> { subtotal: 500, discount: <span class="tok-ty">Discount.Fixed</span>(100) }
+  <span class="tok-kw">assert</span> total(order) == <span class="tok-ty">Ok</span>(400)
+}
+
+<span class="tok-kw">test</span> <span class="tok-str">"rejects negative discount"</span> {
+  <span class="tok-kw">let</span> order = <span class="tok-ty">Order</span> { subtotal: 500, discount: <span class="tok-ty">Discount.Fixed</span>(-10) }
+  <span class="tok-kw">assert</span> total(order) == <span class="tok-ty">Err</span>(<span class="tok-str">"negative discount"</span>)
+}</code></pre>
+
+          <h2>What the compiler checks</h2>
+
+          <ul>
+            <li>Regular <code>fn</code> declarations are pure by default. Put <code>io.println</code> inside <code>total</code> and compilation fails with <code>E301_IMPURE_CALL</code>; only <code>io fn</code> can perform I/O or call other I/O functions.</li>
+            <li>Expected failures use <code>Result[T, E]</code> or <code>Option[T]</code> with <code>?</code> for early returns, and every <code>match</code> must cover all variants.</li>
+            <li><code>requires</code> and <code>ensures</code> conditions must be pure booleans and run at runtime, including when Java code calls into compiled <code>tlang</code> modules.</li>
+            <li><code>test</code> blocks live in the same file, can call private functions directly, and run via <code>tlang test</code>. For agents, <code>tlang check --json</code> emits structured diagnostics with suggested edits.</li>
+          </ul>
+
+          <h2>Current status</h2>
+
+          <p>Single files, multi-module projects, generics, lambdas, and calling compiled <code>tlang</code> modules from Java already work. Calling arbitrary Java APIs (<code>extern java</code>) is planned for a later version.</p>
+
+          <p>Source code, CLI instructions, and more examples are on <a href="https://github.com/TheLivan/tlang">GitHub</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <span>Cyril Yepifanov</span>
+      <a href="/">thelivan.github.io</a>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('toggle-theme');
+      const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const currentTheme = () => root.dataset.theme || (darkQuery.matches ? 'dark' : 'light');
+      const sync = () => {
+        const dark = currentTheme() === 'dark';
+        toggle.textContent = dark ? 'Light' : 'Dark';
+        toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      };
+      toggle.addEventListener('click', () => {
+        const next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+        sync();
+      });
+      darkQuery.addEventListener?.('change', () => {
+        if (!root.dataset.theme) sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

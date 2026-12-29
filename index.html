@@ -61,8 +61,8 @@
     let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
     if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
   </script>
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="i18n.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="i18n.js?v=6" defer></script>
   <script src="main.js?v=4" defer></script>
   <script data-goatcounter="https://thelivan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -232,6 +232,16 @@
             <div class="oss-name"><a href="https://github.com/KAMKEEL/CustomNPC-Plus">CustomNPC-Plus</a></div>
             <div class="oss-desc" data-i18n-html="ossNpcHtml">Fixed potential vulnerabilities and logic bugs (<a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/254">PR #254</a>, <a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/143">PR #143</a>).</div>
           </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="notes">
+        <div class="section-head">
+          <h2 id="notes" data-i18n="notesTitle">Notes</h2>
+          <a class="section-link" href="notes/" data-i18n="allNotes">All notes →</a>
+        </div>
+        <ul class="article-list">
+          <li><a href="notes/tlang.html" data-i18n="noteTlang">tlang: a JVM language for agent-written code</a><span class="article-tag">2026-12-29</span></li>
         </ul>
       </section>
 

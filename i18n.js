@@ -59,6 +59,10 @@ window.TRANSLATIONS = {
     ossJbulletHtml: 'Fixed a broken swap, copy-paste getter bug, and reference string comparisons (<a href="https://github.com/stephengold/jbullet/pull/1">PR #1</a>).',
     ossNpcHtml: 'Fixed potential vulnerabilities and logic bugs (<a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/254">PR #254</a>, <a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/143">PR #143</a>).',
 
+    notesTitle: 'Notes',
+    allNotes: 'All notes →',
+    noteTlang: 'tlang: a JVM language for agent-written code',
+
     articlesTitle: 'Articles on PVS-Studio',
     habrReads: 'Habr (32k+ reads) →',
     art1: { text: 'Top 10 noteworthy Java errors in 2026', href: 'https://pvs-studio.com/en/blog/posts/java/1439/' },
@@ -141,6 +145,10 @@ window.TRANSLATIONS = {
     ossJmeHtml: 'Исправил ошибку некорректного присваивания (<a href="https://github.com/jMonkeyEngine/sdk/pull/593">PR #593</a>).',
     ossJbulletHtml: 'Исправил сломанный swap, копипаст-баг в геттере и сравнение строк по ссылке (<a href="https://github.com/stephengold/jbullet/pull/1">PR #1</a>).',
     ossNpcHtml: 'Исправил потенциальные уязвимости и логические ошибки (<a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/254">PR #254</a>, <a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/143">PR #143</a>).',
+
+    notesTitle: 'Заметки',
+    allNotes: 'Все заметки →',
+    noteTlang: 'tlang: язык для JVM под код от ИИ-агентов',
 
     articlesTitle: 'Статьи на PVS-Studio',
     habrReads: 'Хабр (более 32 тыс. прочтений) →',
@@ -225,6 +233,10 @@ window.TRANSLATIONS = {
     ossJbulletHtml: 'Ուղղել եմ սխալ swap-ը, պատճենահանման սխալը getter-ում և տողերի հղումով համեմատությունները (<a href="https://github.com/stephengold/jbullet/pull/1">PR #1</a>)։',
     ossNpcHtml: 'Ուղղել եմ հնարավոր խոցելիություններ և տրամաբանական սխալներ (<a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/254">PR #254</a>, <a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/143">PR #143</a>)։',
 
+    notesTitle: 'Գրառումներ',
+    allNotes: 'Բոլոր գրառումները →',
+    noteTlang: 'tlang․ JVM լեզու ԱԲ գործակալների գրած կոդի համար',
+
     articlesTitle: 'Հոդվածներ PVS-Studio-ում',
     habrReads: 'Habr (ավելի քան 32 հազար ընթերցում) →',
     art1: { text: '2026 թվականի 10 ամենահետաքրքիր Java սխալները', href: 'https://pvs-studio.com/en/blog/posts/java/1439/' },
@@ -307,6 +319,10 @@ window.TRANSLATIONS = {
     ossJmeHtml: 'Қате меншіктеу ақауын түзеттім (<a href="https://github.com/jMonkeyEngine/sdk/pull/593">PR #593</a>).',
     ossJbulletHtml: 'Қате swap операциясын, getter-дегі көшірме қатесін және жолдарды сілтеме бойынша салыстыруды түзеттім (<a href="https://github.com/stephengold/jbullet/pull/1">PR #1</a>).',
     ossNpcHtml: 'Ықтимал осалдықтар мен логикалық қателерді түзеттім (<a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/254">PR #254</a>, <a href="https://github.com/KAMKEEL/CustomNPC-Plus/pull/143">PR #143</a>).',
+
+    notesTitle: 'Жазбалар',
+    allNotes: 'Барлық жазбалар →',
+    noteTlang: 'tlang: ЖИ-агенттер жазатын кодқа арналған JVM тілі',
 
     articlesTitle: 'PVS-Studio-дағы мақалалар',
     habrReads: 'Habr (32 мыңнан астам оқылым) →',
